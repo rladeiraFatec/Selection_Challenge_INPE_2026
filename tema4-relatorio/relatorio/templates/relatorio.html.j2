@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ titulo }}</title>
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Segoe UI", "DejaVu Sans", Verdana, Arial, sans-serif;
+    color: #212121; background: #fafafa; margin: 0; line-height: 1.55;
+  }
+  .pagina { max-width: 980px; margin: 0 auto; padding: 24px 28px 48px; background: #ffffff; }
+  header { border-bottom: 3px solid #d84315; padding-bottom: 14px; margin-bottom: 22px; }
+  header h1 { font-size: 1.5rem; margin: 0 0 4px; color: #bf360c; }
+  header .subtitulo { font-size: 1.05rem; color: #424242; margin: 0; }
+  header .meta { font-size: 0.8rem; color: #757575; margin-top: 6px; }
+  h2 { font-size: 1.15rem; color: #bf360c; border-bottom: 1px solid #eeeeee;
+       padding-bottom: 4px; margin: 30px 0 10px; }
+  h2 .num { color: #9e9e9e; font-weight: 600; margin-right: 6px; }
+  p { margin: 8px 0; text-align: justify; }
+  .resumo p { font-size: 1.02rem; }
+  .aviso { background: #fff8e1; border-left: 4px solid #f9a825; padding: 8px 12px;
+           font-size: 0.9rem; color: #5d4037; margin: 10px 0; }
+  figure { margin: 16px 0; text-align: center; }
+  figure img { max-width: 100%; height: auto; border: 1px solid #e0e0e0; border-radius: 4px; }
+  figcaption { font-size: 0.82rem; color: #616161; margin-top: 6px; }
+  pre.config { background: #263238; color: #eceff1; padding: 12px 14px; border-radius: 6px;
+               font-size: 0.82rem; overflow-x: auto; line-height: 1.45; }
+  table.numeros { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 0.92rem; }
+  table.numeros th, table.numeros td { border: 1px solid #e0e0e0; padding: 7px 10px; text-align: left; }
+  table.numeros th { background: #fbe9e7; color: #bf360c; }
+  table.numeros tr:nth-child(even) td { background: #fafafa; }
+  table.numeros td.valor { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  table.faixas { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 0.92rem; }
+  table.faixas th, table.faixas td { border: 1px solid #e0e0e0; padding: 6px 10px; text-align: left; }
+  table.faixas th { background: #fbe9e7; color: #bf360c; }
+  table.faixas td.valor { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  table.faixas .cor { display: inline-block; width: 12px; height: 12px; border-radius: 2px;
+                      margin-right: 7px; vertical-align: middle; border: 1px solid #bdbdbd; }
+  .nota-faixas { font-size: 0.82rem; color: #616161; margin: 4px 0 0; }
+  footer { margin-top: 36px; border-top: 1px solid #e0e0e0; padding-top: 12px;
+           font-size: 0.8rem; color: #757575; }
+  @media print { body { background: #fff; } .pagina { padding: 0; } }
+</style>
+</head>
+<body>
+<div class="pagina">
+  <header>
+    <h1>{{ titulo }}</h1>
+    <p class="subtitulo">{{ subtitulo }}</p>
+    <p class="meta">Gerado automaticamente em {{ gerado_em }} · Fonte: Programa Queimadas/INPE
+      {%- if sisam_origem %} · SISAM/INPE ({{ sisam_origem }}){% endif %} · NLG determinístico (sem LLM)</p>
+  </header>
+
+  {% for secao in secoes %}
+  <section{% if secao.numero == 1 %} class="resumo"{% endif %}>
+    <h2><span class="num">{{ secao.numero }}.</span>{{ secao.titulo }}</h2>
+    {% if secao.aviso %}<div class="aviso">{{ secao.aviso }}</div>{% endif %}
+    {% if secao.config %}<pre class="config">{{ secao.config }}</pre>{% endif %}
+    {% for paragrafo in secao.paragrafos %}<p>{{ paragrafo }}</p>{% endfor %}
+    {% if secao.faixas %}
+    <table class="faixas">
+      <thead><tr><th>Faixa (SISAM/INPE)</th><th>{{ secao.faixas_rotulo }} ({{ secao.faixas_unidade }})</th><th>Dias</th></tr></thead>
+      <tbody>
+        {% for f in secao.faixas %}
+        <tr>
+          <td><span class="cor" style="background: {{ f.cor }}"></span>{{ f.descricao }}</td>
+          <td class="valor">{{ f.faixa }}</td>
+          <td class="valor">{{ f.dias }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    <p class="nota-faixas">Faixas de qualidade do ar adotadas pelo SISAM/INPE para {{ secao.faixas_rotulo }}
+      (escala própria do sistema, distinta das referências CONAMA/OMS).</p>
+    {% endif %}
+    {% for figura in secao.figuras %}
+    <figure>
+      <img src="{{ figura.src }}" alt="{{ figura.legenda }}">
+      <figcaption>{{ figura.legenda }}</figcaption>
+    </figure>
+    {% endfor %}
+  </section>
+  {% endfor %}
+
+  <section>
+    <h2><span class="num">9.</span>Tabela final — principais números</h2>
+    <table class="numeros">
+      <thead><tr><th>Indicador</th><th>Valor</th></tr></thead>
+      <tbody>
+        {% for indicador, valor in tabela %}
+        <tr><td>{{ indicador }}</td><td class="valor">{{ valor }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </section>
+
+  <footer>
+    <p>Fontes: focos de calor — CSV mensal do Programa Queimadas/INPE ({{ arquivo_nome }});
+       qualidade do ar — reanálise SISAM/INPE (data.inpe.br/queimadas/sisam)
+       {%- if sisam_obtido_em %}, obtida em {{ sisam_obtido_em }}{% endif %}.</p>
+    <p>Relatório gerado por templates e regras (NLG determinístico) sobre os dados carregados;
+       todos os números são calculados em tempo de execução. Associações estatísticas não
+       demonstram causalidade. Documento autocontido: abre offline, sem dependências externas.</p>
+  </footer>
+</div>
+</body>
+</html>

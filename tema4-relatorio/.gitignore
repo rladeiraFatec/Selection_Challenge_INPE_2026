@@ -1,0 +1,12 @@
+# ambiente virtual e caches de build
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# CSV grande referenciado da pasta pai (não copiar para o projeto)
+data/focos_mensal_br_202408.csv
+
+# temporários
+*.tmp
+.DS_Store
