@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ocorrências de Fogo - Tema 3</title>
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+
+<h1>Ocorrências de Fogo</h1>
+
+<p class="instrucao">
+    Eventos agregados a partir dos focos de calor do INPE — {{ periodo }}.
+</p>
+
+<div class="controles">
+    <label for="municipio">Município</label>
+    <select id="municipio"></select>
+</div>
+
+<div id="mapa"></div>
+
+<div class="legenda">
+    <span><i style="background:#ffe082"></i> Fire Radiative Power - FRP &lt; 10 MW</span>
+    <span><i style="background:#ffb74d"></i> 10–50</span>
+    <span><i style="background:#ff7043"></i> 50–100</span>
+    <span><i style="background:#e53935"></i> 100–200</span>
+    <span><i style="background:#8e0000"></i> ≥ 200</span>
+</div>
+
+<div id="resultado" class="resultado">Carregando...</div>
+
+<script>
+    window.MUNICIPIO_PADRAO = {{ municipio_padrao }};
+</script>
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+<script src="{{ url_for('static', filename='js/mapa.js') }}"></script>
+
+</body>
+</html>

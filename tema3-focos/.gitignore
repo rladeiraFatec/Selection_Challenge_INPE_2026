@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Banco derivado (recriado automaticamente pelo app)
+data/focos.db
+data/focos.db-wal
+data/focos.db-shm
