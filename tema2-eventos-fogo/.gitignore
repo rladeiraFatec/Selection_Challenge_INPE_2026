@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb~
+
+# Dados brutos e caches grandes (baixados pelo notebook)
+data/raw/focos_mensal_br_*.csv
+data/raw/*.zip
+data/raw/aq1km*/
+data/raw/malha_*.geojson
+data/raw/colniza_*.geojson
+data/processed/*.pkl
+data/processed/focos_*.csv
+
+# Sistema operacional / editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

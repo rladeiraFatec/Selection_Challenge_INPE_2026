@@ -1,0 +1,171 @@
+{
+  "titulo": "Tema 2 — Eventos de fogo a partir de focos de calor e validação com AQ1km",
+  "regiao": {
+    "nome": "Colniza",
+    "uf": "MT",
+    "municipio_id": "5103254",
+    "estado_id": "51"
+  },
+  "periodo": {
+    "ano": 2024,
+    "mes": 8,
+    "rotulo": "agosto/2024"
+  },
+  "data_execucao": "2026-12-07 20:35:55",
+  "tempo_execucao_s": 32.6,
+  "python": "3.12.3",
+  "parametros": {
+    "eps_km": 2.0,
+    "janela_h": 48.0,
+    "grid_km": 1.0,
+    "simplify_m": 50.0,
+    "iou_boa": 0.5
+  },
+  "fontes": {
+    "focos": "https://dataserver-coids.inpe.br/queimadas/queimadas/focos/csv/mensal/Brasil/focos_mensal_br_202408.csv",
+    "aq1km": "https://dataserver-coids.inpe.br/queimadas/queimadas/area_queimada/colecao2/shp/2024_08_01_aq1km_V6.zip",
+    "malha_ibge": "https://servicodados.ibge.gov.br/api/v3/malhas/municipios/5103254?formato=application/vnd.geo+json&qualidade=intermediaria",
+    "referencia_aq1km": "https://data.inpe.br/queimadas/aq1km/"
+  },
+  "arquivos_entrada": [
+    {
+      "caminho": "../focos_mensal_br_202408.csv",
+      "bytes": 358780960,
+      "mtime": "2026-12-06T16:57:57"
+    },
+    {
+      "caminho": "data/raw/aq1km_202408/2024_08_aq1km.shp",
+      "bytes": 6731716,
+      "mtime": "2026-12-06T19:06:05"
+    },
+    {
+      "caminho": "data/raw/malha_5103254.geojson",
+      "bytes": 12302,
+      "mtime": "2026-12-06T19:33:50"
+    }
+  ],
+  "focos": {
+    "arquivo_csv": "../focos_mensal_br_202408.csv",
+    "bytes_csv": 358780960,
+    "mtime_csv": "2026-12-06T16:57:57",
+    "linhas_lidas": 2263154,
+    "focos_municipio_bruto": 43251,
+    "data_invalida": 0,
+    "coord_invalida": 0,
+    "coord_fora_range": 0,
+    "fora_periodo": 0,
+    "fora_limite_ibge": 5,
+    "duplicados_id": 0,
+    "focos_validos": 43246,
+    "frp_ausente": 1887,
+    "periodo_min": "2024-08-01 00:15:59",
+    "periodo_max": "2024-08-31 23:55:59",
+    "satelites": 12,
+    "municipio_id_unico": "5103254",
+    "estado_id_unico": "51",
+    "municipio_nome": "COLNIZA",
+    "estado_nome": "MATO GROSSO",
+    "bioma": "Amazônia"
+  },
+  "eventos": {
+    "n_eventos": 267,
+    "n_eventos_com_poligono": 267,
+    "n_eventos_1_foco": 76,
+    "area_modelo_uniao_km2": 2158.0015316659355,
+    "area_soma_poligonos_km2": 2461.0015316659355
+  },
+  "aq1km": {
+    "n_feições_municipio": 118,
+    "area_aq_km2": 1384.8040603437692,
+    "area_municipio_km2": 28131.608881935193,
+    "fracao_municipio_com_cicatriz": 0.04922591047513908
+  },
+  "metricas_raster": {
+    "tp": 1261,
+    "fp": 897,
+    "fn": 138,
+    "tn": 25823,
+    "precisao": 0.5843373493975904,
+    "recall": 0.9013581129378128,
+    "f1": 0.709024458813607,
+    "iou": 0.5492160278745645,
+    "area_tp_km2": 1261.0,
+    "area_fp_km2": 897.0,
+    "area_fn_km2": 138.0,
+    "area_tn_km2": 25823.0
+  },
+  "metricas_vetor": {
+    "area_modelo_km2": 2158.0015316659355,
+    "area_aq_km2": 1384.8040603437692,
+    "area_intersecao_km2": 1231.3583141659108,
+    "area_uniao_km2": 2311.4472778437985,
+    "iou_vetor": 0.5327217825684375,
+    "fracao_modelo_sobreposto": 0.5706012234455301,
+    "fracao_aq_coberta": 0.8891931713864513
+  },
+  "exemplos": {
+    "boa_concordancia": {
+      "evento_id": "EVT_0001",
+      "n_focos": 7501,
+      "area_km2": 331.0,
+      "area_tp_km2": 227.0,
+      "area_fp_km2": 104.0,
+      "area_fn_km2": 25.0,
+      "precisao": 0.6858006042296072,
+      "recall": 0.9007936507936508,
+      "f1": 0.7787307032590052,
+      "iou": 0.6376404494382022
+    },
+    "divergencia_fp": {
+      "evento_id": "EVT_0247",
+      "n_focos": 26,
+      "area_km2": 25.609627726893873,
+      "area_tp_km2": 0.0,
+      "area_fp_km2": 26.0,
+      "area_fn_km2": 0.0,
+      "precisao": 0.0,
+      "recall": null,
+      "f1": null,
+      "iou": 0.0
+    },
+    "divergencia_fn": {
+      "descricao": "maior componente conexa de FN (AQ1km sem cobertura do modelo)",
+      "n_celulas": 4,
+      "area_km2": 4.0,
+      "n_componentes_fn": 104
+    }
+  },
+  "versoes": {
+    "python": "3.12.3",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "geopandas": "1.2.1",
+    "shapely": "2.2.0",
+    "pyproj": "3.8.0",
+    "rasterio": "1.5.2",
+    "matplotlib": "3.11.2",
+    "scipy": "1.18.1"
+  },
+  "arquivos_saida": [
+    "README.md",
+    "requirements.txt",
+    "saidas/figuras/02_mapa_eventos_aq1km.png",
+    "saidas/figuras/03_mapa_concordancia_1km.png",
+    "saidas/figuras/04_exemplos_zoom.png",
+    "saidas/figuras/04_zoom_boa_concordancia.png",
+    "saidas/figuras/05_zoom_divergencia_fp.png",
+    "saidas/figuras/06_zoom_divergencia_fn.png",
+    "saidas/figuras/08_serie_diaria.png",
+    "saidas/geometrias/aq1km_colniza_5103254.gpkg",
+    "saidas/geometrias/concordancia_1km.tif",
+    "saidas/geometrias/eventos_fogo.geojson",
+    "saidas/geometrias/eventos_fogo.gpkg",
+    "saidas/geometrias/fn_componente_maior.gpkg",
+    "saidas/relatorio.html",
+    "saidas/tabelas/discussao.md",
+    "saidas/tabelas/eventos.csv",
+    "saidas/tabelas/focos_colniza_5103254_202408.csv",
+    "saidas/tabelas/resumo.json",
+    "tema2_eventos_fogo.ipynb"
+  ]
+}
