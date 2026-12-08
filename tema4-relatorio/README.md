@@ -72,7 +72,11 @@ ARQUIVO_CSV = "../focos_mensal_br_202408.csv"
 DIR_SAIDA = "saidas"
 ```
 
-Saída: `saidas/relatorio_<regiao>_<periodo>.html` (+ PNGs em `saidas/figuras/`).
+Saída: `saidas/relatorio_<regiao>_<periodo>.html` (+ PNGs em `saidas/figuras/`) 
+
+**Importante** Antes de usar a aplicação, acesse o portal [https://data.inpe.br/queimadas/](https://data.inpe.br/queimadas/) e utilize os focos disponíveis na seção **Focos de Queimadas e Incêndios → CSV → Mensais** da página de Dados Abertos do Programa Queimadas do INPE.
+
+Nesta aplicação, esses dados devem estar **fora da pasta raiz do repositório** (para que possam ser reutilizados no Tema 2). Para utilizar a aplicação sem modificação, baixe os dados disponíveis em **focos_mensal_br_202408.csv** deixando fora da pasta raiz. Caso queira utilizar outro arquivo ou outro caminho, modifique a célula `CONFIG` citada acima.
 
 ### Dados
 
